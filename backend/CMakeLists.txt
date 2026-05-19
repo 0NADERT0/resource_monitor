@@ -5,7 +5,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# 1. Загрузка nlohmann/json
 include(FetchContent)
 FetchContent_Declare(
     nlohmann_json
@@ -15,22 +14,13 @@ FetchContent_MakeAvailable(nlohmann_json)
 
 include_directories(include)
 
-# 2. Поиск OpenSSL для WebSocket
-find_package(OpenSSL REQUIRED)
 
-# 3. Создание исполняемого файла (ТОЛЬКО ОДИН РАЗ)
 add_executable(monitor_server
     src/main.cpp
     src/system_monitor.cpp
 )
 
-# 4. Линковка библиотек
 target_link_libraries(monitor_server PRIVATE 
-    pthread 
-    OpenSSL::SSL 
-    OpenSSL::Crypto 
+    pthread
     nlohmann_json::nlohmann_json
 )
-
-# 5. Включение поддержки WebSocket на уровне компилятора
-#target_compile_definitions(monitor_server PRIVATE CPPHTTPLIB_USE_WEBSOCKET)

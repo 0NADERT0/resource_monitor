@@ -91,19 +91,36 @@ CpuData SystemMonitor::read_cpu_stats() {
 
 MemData SystemMonitor::read_mem_stats() {
     MemData data{};
-    std::ifstream meminfo("/proc/meminfo");
-    std::string key;
-    unsigned long value;
+    unsigned long mem_free = 0, buffers = 0, cached = 0, s_reclaimable = 0;
 
-    while (meminfo >> key >> value) {
+    std::ifstream meminfo("/proc/meminfo");
+    std::string line;
+    while (std::getline(meminfo, line)) {
+        std::istringstream iss(line);
+        std::string key;
+        unsigned long value;
+        std::string unit;
+        iss >> key >> value >> unit;
+
         if (key == "MemTotal:") data.total_kb = value;
-        else if (key == "MemAvailable:") data.free_kb = value;
+        else if (key == "MemFree:") mem_free = value;
+        else if (key == "Buffers:") buffers = value;
+        else if (key == "Cached:") cached = value;
+        else if (key == "SReclaimable:") s_reclaimable = value;
     }
 
+    unsigned long truly_free = mem_free + buffers + cached + s_reclaimable;
+    
+ 
+    data.free_kb = std::max(truly_free, data.free_kb); 
+    
+    data.used_kb = data.total_kb - data.free_kb;
     if (data.total_kb > 0) {
-        data.used_kb = data.total_kb - data.free_kb;
         data.usage_percent = (static_cast<double>(data.used_kb) / data.total_kb) * 100.0;
     }
+    
+    data.usage_percent = std::clamp(data.usage_percent, 0.0, 100.0);
+    
     return data;
 }
 
