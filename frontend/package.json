@@ -1,0 +1,13 @@
+{
+    "name": "pc-monitor-ui",
+    "version": "1.0.0",
+    "scripts": {
+      "build": "tsc && cp src/index.html dist/ && cp src/style.css dist/"
+    },
+    "devDependencies": {
+      "typescript": "^5.0.0"
+    },
+    "dependencies": {
+      "chart.js": "^4.4.0"
+    }
+  }

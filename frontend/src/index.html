@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Resource Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>System Monitor</h1>
+            <div id="connection-status" class="status disconnected">Disconnected</div>
+        </header>
+
+        <div class="dashboard">
+            <!-- CPU Section -->
+            <div class="card cpu-card">
+                <h2>CPU Usage</h2>
+                <div class="gauge-container">
+                    <div class="circular-progress" id="cpu-gauge">
+                        <span class="value" id="cpu-value">0%</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Memory Section -->
+            <div class="card mem-card">
+                <h2>Memory Usage</h2>
+                <div class="bar-container">
+                    <div class="bar-fill" id="mem-bar" style="width: 0%;"></div>
+                </div>
+                <div class="mem-stats">
+                    <div><span id="mem-used">0</span> MB Used</div>
+                    <div><span id="mem-total">0</span> MB Total</div>
+                </div>
+            </div>
+
+            <!-- Processes Section -->
+            <div class="card proc-card">
+                <h2>Top Processes</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>Name</th>
+                            <th>CPU %</th>
+                            <th>MEM (KB)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="proc-list">
+                        <!-- JS will populate this -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
